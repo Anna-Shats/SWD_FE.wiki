@@ -1,13 +1,24 @@
 
 
-
 ## Introduction
 
-TODO: Provide a Product Description.
+### Product Description
+The IE Bank Corp’s bank account management system is being upgraded to include new functionality for better user interaction and enhanced data management.
 
-Describe why the software (or upgrade) is being developed,
-List the most important features and capabilities,
-What is the software project intended to accomplish (objectives)
+### Why the Software is Being Developed
+The main objective of this development is to improve the bank’s account management system by adding a new field (“country”) and providing a home page for the web application.
+
+### Key Features and Capabilities
+
+	•	New “country” field in account data.
+	•	Homepage accessible via the root URL.
+
+### Objectives
+
+	•	Streamline user interaction and improve account data integrity.
+	•	Facilitate thorough testing via a User Acceptance Testing (UAT) environment.
+
+
 This section should also summarize the decision to develop software of a particular type. For some software types, certain sections are not applicable
 
 ## Assumptions and Constrains
