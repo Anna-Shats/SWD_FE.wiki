@@ -10,8 +10,8 @@ The main objective of this development is to improve the bank’s account manage
 
 ### Key Features and Capabilities
 
-	• New “country” field in account data.
-	• Homepage accessible via the root URL.
+• New “country” field in account data.
+• Homepage accessible via the root URL.
 
 ### Objectives
 
