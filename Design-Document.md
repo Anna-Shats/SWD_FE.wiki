@@ -10,13 +10,13 @@ The main objective of this development is to improve the bank’s account manage
 
 ### Key Features and Capabilities
 
-• New “country” field in account data.
-• Homepage accessible via the root URL.
+*  New “country” field in account data.
+*  Homepage accessible via the root URL.
 
 ### Objectives
 
-	• Streamline user interaction and improve account data integrity.
-	• Facilitate thorough testing via a User Acceptance Testing (UAT) environment.
+*  Streamline user interaction and improve account data integrity.
+*  Facilitate thorough testing via a User Acceptance Testing (UAT) environment.
 
 
 This section should also summarize the decision to develop software of a particular type. For some software types, certain sections are not applicable
