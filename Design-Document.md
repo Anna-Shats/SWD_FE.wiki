@@ -50,25 +50,25 @@ Constraints are conditions outside the control of the project that limit the des
 
 1.	Standards (Hardware/Software) Imposed on the Solution:
 The solution must adhere to industry standards such as RESTful API design, use of HTTPS for secure communication, and must comply with internal IE Bank standards for software architecture and database management. Additionally, it is required that the system integrates seamlessly with existing infrastructure, including Azure cloud services.
-	2.	Schedule:
+2.	Schedule:
 The project timeline is strictly defined, with a hard deadline for deployment. The key constraint is that all development, testing, and deployment to the UAT environment must be completed within a six-week window. This will impact the time available for testing and iterations.
-	3.	Budget:
+3.	Budget:
 The project has a limited budget, restricting the ability to hire additional developers or allocate more resources. Any third-party tools or additional infrastructure requirements must be justified and kept within this budget.
-	4.	Preferred Software Programming Language(s):
+4.	Preferred Software Programming Language(s):
 The backend is required to be developed using Node.js, with Express.js as the web framework, and the frontend may use either React or Vue.js based on existing development standards. Deviation from these technologies is not allowed to maintain consistency with the existing codebase.
-	5.	Required Development Tools:
+5.	Required Development Tools:
 The project must use tools that align with IE Bank’s current development workflow, including:
-	•	Version control via GitHub with the GitHub flow model.
-	•	Continuous Integration/Continuous Deployment (CI/CD) pipelines via Azure DevOps.
-	•	Monitoring tools like Azure Application Insights.
+* Version control via GitHub with the GitHub flow model.
+* Continuous Integration/Continuous Deployment (CI/CD) pipelines via Azure DevOps.
+* Monitoring tools like Azure Application Insights.
 These constraints ensure that the development integrates smoothly with the organization’s current processes and toolchains.
-	6.	Handling of Security Requirements:
+6.	Handling of Security Requirements:
 The system must comply with all security requirements, including handling sensitive user information (such as account data) in compliance with GDPR and other relevant regulations. All data must be encrypted both in transit (via HTTPS) and at rest. Additionally, user authentication and authorization must be strictly enforced through industry-standard protocols, such as OAuth.
-	7.	Potential Risks:
-	•	Time Overruns: Delays in development or testing may risk missing the UAT or production deadlines.
-	•	Integration Failures: Issues integrating the new “country” field into the existing data model could lead to inconsistencies or database errors.
-	•	User Resistance: Stakeholders or end-users may reject the new features during UAT, requiring revisions and impacting the timeline.
-	8.	Policy and Regulation:
+7.	Potential Risks:
+* Time Overruns: Delays in development or testing may risk missing the UAT or production deadlines.
+* Integration Failures: Issues integrating the new “country” field into the existing data model could lead to inconsistencies or database errors.
+* User Resistance: Stakeholders or end-users may reject the new features during UAT, requiring revisions and impacting the timeline.
+8.	Policy and Regulation:
 The system must comply with internal policies, including data protection and user privacy laws. Additionally, the introduction of the “country” field means ensuring that any geolocation data complies with region-specific regulations, especially for international customers. Policies may also limit what data can be stored or how it must be handled.
 
 ## General System Description
