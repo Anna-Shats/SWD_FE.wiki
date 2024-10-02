@@ -19,7 +19,7 @@ The primary goal of this upgrade is to improve the bank’s account management s
 * User Acceptance Testing (UAT): To ensure the new features meet business needs and function as intended, the system will be deployed to a UAT environment. This will mimic the production environment, allowing for thorough testing and validation before final release.
 
 
-TThis software upgrade is built as a web-based application, using a RESTful API architecture for the backend to ensure scalability, easy integration, and flexible management of account data. Given the nature of this system, a web application is ideal, as it provides accessibility across devices and platforms, making it easier for both end users and administrative personnel to interact with the system remotely.
+This software upgrade is built as a web-based application, using a RESTful API architecture for the backend to ensure scalability, easy integration, and flexible management of account data. Given the nature of this system, a web application is ideal, as it provides accessibility across devices and platforms, making it easier for both end users and administrative personnel to interact with the system remotely.
 Certain sections, such as hardware requirements, may not be applicable in this case since the focus is entirely on software enhancements and improvements.
 
 ## Assumptions and Constrains
@@ -44,8 +44,6 @@ Assumptions are statements about future situations, beyond the control of the pr
 
 ### Constraints
 
-TODO: Provide a list of constraints that are imposed on the design of the software.
-
 Constraints are conditions outside the control of the project that limit the design alternatives. Describe any high level items that limit the developer's options for designing the software such as:
 
 1.	Standards (Hardware/Software) Imposed on the Solution:
@@ -61,7 +59,7 @@ The project must use tools that align with IE Bank’s current development workf
 * Version control via GitHub with the GitHub flow model.
 * Continuous Integration/Continuous Deployment (CI/CD) pipelines via Azure DevOps.
 * Monitoring tools like Azure Application Insights.
-These constraints ensure that the development integrates smoothly with the organization’s current processes and toolchains.
+These constraints ensure that the development integrates smoothly with the organisation’s current processes and toolchains.
 6.	Handling of Security Requirements:
 The system must comply with all security requirements, including handling sensitive user information (such as account data) in compliance with GDPR and other relevant regulations. All data must be encrypted both in transit (via HTTPS) and at rest. Additionally, user authentication and authorization must be strictly enforced through industry-standard protocols, such as OAuth.
 7.	Potential Risks:
