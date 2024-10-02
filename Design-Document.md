@@ -55,7 +55,7 @@ The project has a limited budget, restricting the ability to hire additional dev
 4.	Preferred Software Programming Language(s):
 The backend is required to be developed using Node.js, with Express.js as the web framework, and the frontend may use either React or Vue.js based on existing development standards. Deviation from these technologies is not allowed to maintain consistency with the existing codebase.
 5.	Required Development Tools:
-The project must use tools that align with IE Bank’s current development workflow, including:
+The project must use tools that align with IE Bank’s current development workflow, including: 
 * Version control via GitHub with the GitHub flow model.
 * Continuous Integration/Continuous Deployment (CI/CD) pipelines via Azure DevOps.
 * Monitoring tools like Azure Application Insights.
