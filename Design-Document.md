@@ -26,12 +26,6 @@ Certain sections, such as hardware requirements, may not be applicable in this c
 
 ### Assumptions
 
-TODO: Provide a list of assumptions that are made in the design of the software.
-
-Assumptions are statements about future situations, beyond the control of the project, whose outcome influence the success of a project. Identify basic assumptions upon which the specific software requirements depend such that if the assumptions change, the requirements also change.
-
-### Assumptions include:
-
 1.	Availability of Hardware/Software Platform: It is assumed that the necessary hardware infrastructure (servers, network equipment, etc.) and software platforms (web server, database management systems, and development tools) will be available and operational throughout the project. This includes support for both the User Acceptance Testing (UAT) and production environments.
 2.	Developments in Technology: It is assumed that there will be no significant technological disruptions or incompatibilities in the platforms being used (e.g., programming languages, frameworks like Node.js, or cloud services like Azure) during the project’s timeline. The upgrade assumes stable and continued support for current technologies.
 3.	Availability of Personnel: The success of the project assumes that key personnel, including developers, testers, business analysts, and system administrators, will be available as per the project schedule. This also assumes that these personnel have the required skills and experience to handle the design, implementation, testing, and deployment processes.
@@ -70,3 +64,232 @@ The system must comply with all security requirements, including handling sensit
 The system must comply with internal policies, including data protection and user privacy laws. Additionally, the introduction of the “country” field means ensuring that any geolocation data complies with region-specific regulations, especially for international customers. Policies may also limit what data can be stored or how it must be handled.
 
 ## General System Description
+
+### System Context
+
+Frontend 
+
+* Function: The frontend serves as the interface between the user and the system. Users interact with the system through a web-based interface where they can perform actions like creating, updating, and deleting bank accounts.
+* Interface: The frontend communicates with the backend API using HTTP requests (GET, POST, PUT, DELETE).
+* Technology: Built using a JavaScript framework with Vue.js.
+
+Backend 
+
+* Function: It processes requests from the frontend, communicates with the database, returns responses and handles operations like creating, retrieving, updating, and deleting accounts.
+* Interface: The backend exposes RESTful API endpoints for the frontend to interact with, and it communicates with the database using SQLAlchemy.
+* Technology: The backend is built using Flask (Python), and communicates with the database using SQLAlchemy.
+
+Database (PostgreSQL)
+
+* Function: The database stores all the data of the system, including account details (name, balance, currency, status, country). It is responsible for managing and retrieving this data.
+* Interface: The backend communicates with the database using SQL queries (SQLAlchemy), executing operations like inserting, updating, and deleting records.
+* Technology: PostgreSQL, a relational database management system.
+
+### Infrastructure Architecture Design
+
+The infrastructure for this project will be hosted on Microsoft Azure. The architecture can vary across different environments (development, UAT, production), but the general setup remains the same.
+
+Infrastructure Components:
+
+	1.	Azure App Service (Frontend):
+	•	Hosts the frontend of the application (likely a Vue.js-based single-page application). This is where users will access the system via their browsers.
+	•	Scalable and can be configured to auto-scale based on traffic.
+	2.	Azure App Service (Backend):
+	•	Hosts the Flask-based backend API. This handles all the incoming API requests from the frontend and performs CRUD operations on the database.
+	•	Integrated with Azure Application Insights for monitoring performance and debugging errors.
+	3.	Azure Database for PostgreSQL:
+	•	Serves as the database backend for the application. This stores all user accounts and related data. The database can scale vertically for higher performance and can be geo-redundant for higher availability.
+	4.	Azure Application Insights:
+	•	Used for monitoring the backend services (API). Provides telemetry, logging, and performance metrics to track how the application is performing.
+
+Infrastructure Architecture Diagram:
+
+<img width="673" alt="Screenshot 2024-10-10 at 18 02 41" src="https://github.com/user-attachments/assets/7bfd5299-49b2-42e1-9529-f7e9344bc07e">
+
+
+### Environments Design
+
+1. Local Development Environment
+
+Purpose: Used for developing and testing features locally (specifically new country attribute) before deploying to the cloud. Running the frontend (Vue.js) and backend (Flask) locally.
+Components:
+* Local PostgreSQL database. (local.db)
+* Flask running locally in development mode (FLASK_DEBUG=1, "ENV": "local",).
+* Vue.js development server.
+* Local environment configuration. (NODE_ENV= local)
+
+2. Cloud Development Environment 
+
+Purpose: A shared environment for development and testing in the cloud.
+Components:
+* Azure App Service (Frontend & Backend).
+* Azure Database for PostgreSQL.
+* Application Insights for monitoring and debugging.
+
+3. User Acceptance Test Environment
+
+Purpose: Similar to production environment, but isolated for testing purposes, verifying that the system works as expected before releasing to production.
+Components:
+* Azure App Service (Frontend & Backend).
+* Azure Database for PostgreSQL (Separate from prod).
+* Application Insights for monitoring and testing.
+* Configured with stricter policies (e.g., no debug mode) ?????
+
+
+### Release Strategy
+
+The release strategy includes promoting code and infrastructure across environments from development to UAT and finally to production.
+
+Deployment Process:
+
+	1.	Local Development:
+	•	Developers work on features and test locally.
+	•	Once ready, code is pushed to a version control system (e.g., GitHub).
+	2.	CI/CD Pipeline:
+	•	Use Azure DevOps or GitHub Actions to automatically deploy code changes to the development environment after successful unit and integration tests.
+	3.	User Acceptance Testing (UAT):
+	•	Once the development environment is stable, changes are promoted to the UAT environment.
+	•	UAT testers validate that all features work as expected.
+	4.	Production Release:
+	•	Once UAT is approved, the final code is promoted to the production environment.
+	•	Infrastructure as code (using Bicep) ensures consistent and automated provisioning of resources across environments.
+
+Infrastructure Deployment:
+
+	•	Bicep Files: Used to define and deploy the infrastructure (App Service, PostgreSQL) for each environment.
+	•	Environment-Specific Parameters: Configuration such as database credentials, API environment (ENV=prod or ENV=dev), and other environment-specific variables are provided through parameter files (dev.parameters.json, uat.parameters.json, prod.parameters.json).
+
+
+## Functional requirements
+
+## Non-functional requirements
+
+## Software modelling
+
+### Use Cases and Sequential models
+
+Create Account:
+
+<img width="529" alt="Screenshot 2024-10-10 at 17 04 50" src="https://github.com/user-attachments/assets/352ef830-4c83-4c03-950f-388dd288cbc2">
+<img width="584" alt="Screenshot 2024-10-10 at 17 46 20" src="https://github.com/user-attachments/assets/99cca4e4-e79c-4ac8-8494-4aa2fcf2e662">
+
+
+
+Delete Account:
+
+<img width="532" alt="Screenshot 2024-10-10 at 17 04 44" src="https://github.com/user-attachments/assets/728579f3-891a-497f-a59c-a50015e06572">
+
+<img width="568" alt="Screenshot 2024-10-10 at 17 53 48" src="https://github.com/user-attachments/assets/0965a9ed-f551-48fd-9008-c7ad46d284b8">
+
+Update Account:
+
+<img width="532" alt="Screenshot 2024-10-10 at 17 04 36" src="https://github.com/user-attachments/assets/141af685-75be-45fa-98d8-f4bcf1b9afb2">
+
+
+<img width="550" alt="Screenshot 2024-10-10 at 17 50 27" src="https://github.com/user-attachments/assets/bac9d9d0-ac75-4f8a-9dd7-b910e907a0b8">
+
+
+### Entity relationship diagram
+
+
+Relationships:
+
+* User ↔ Account: A User can have many accounts (1-to-many relationship).
+* Account ↔ AuditLog: An Account can have many audit logs (1-to-many relationship, optional).
+
+<img width="519" alt="Screenshot 2024-10-10 at 13 34 50" src="https://github.com/user-attachments/assets/f166265d-8628-4e6e-bdad-9224172c932b">
+
+
+### Data flow diagram
+
+External Entities:
+User: The external entity (e.g., an admin or a customer) that interacts with the API to perform actions such as creating or managing accounts.
+
+Processes:
+Account Management:
+* Create Account (POST /accounts): Handles the creation of a new account with attributes such as name, currency, and country.
+* Retrieve All Accounts (GET /accounts): Fetches all accounts from the database.
+* Retrieve a Specific Account (GET /accounts/<id>): Retrieves a specific account using its ID.
+* Update Account (PUT /accounts/<id>): Updates the details of an account.
+* Delete Account (DELETE /accounts/<id>): Deletes a specific account from the system.
+
+Data Stores:
+PostgreSQL Database: Stores information related to accounts (e.g., name, balance, country, etc.).
+
+<img width="497" alt="Screenshot 2024-10-10 at 13 56 13" src="https://github.com/user-attachments/assets/030020c4-3adc-4d98-991c-d5c40f75669c">
+
+
+## Software Quality Assurance (SQA) requirements
+
+### Test plan
+1. Testing Approach
+
+The overall strategy for testing the Bank Account Management System involves validating the functionality of both the backend and frontend components. This will ensure that key features such as account creation, updates, deletions, and retrievals are operating as expected. Additionally, the testing will focus on the security aspects, error handling, and performance of the system.
+
+The Testing Approach includes:
+
+* Unit Testing: This tests individual components of the backend (e.g., database models, API routes).
+* Functional Testing: This ensures the backend APIs function correctly when receiving various inputs.
+* Integration Testing: This tests the integration between the frontend and backend, ensuring the communication flows smoothly.
+* User Acceptance Testing (UAT): This will mimic the production environment, ensuring that the features meet the business requirements as defined by the stakeholders.
+
+
+2. Tools to be used:
+
+* Pytest for backend testing.
+* Postman for testing API endpoints.
+* GitHub Actions (CI/CD) for continuous testing and integration.
+* Azure Application Insights for monitoring performance and error logs.
+
+3. Tests to be Performed
+
+Backend Tests (Flask API):
+
+Unit Tests:
+ Test Models:
+* Validate the creation of the Account model and ensure that attributes such as name, balance, currency, country, and status are correctly set.
+* Ensure that default values such as balance = 0.0 and status = Active are assigned appropriately.
+ Test Routes:
+* POST /accounts: Verify that an account can be successfully created with valid data (including the new country field).
+* GET /accounts: Validate that all accounts are correctly retrieved from the database.
+* PUT /accounts/<id>: Ensure that updates to the account name, currency, and other fields are successful.
+* DELETE /accounts/<id>: Ensure accounts are correctly deleted and that trying to retrieve a deleted account returns a 404 error.
+
+Error Handling Tests:
+* To be implemented in the future : missing fields, invalid data types, invalid HTTP methods.
+
+Frontend Tests (Vue.js):
+
+Functional Tests:
+ Create Account:
+* Ensure that the form correctly captures name, currency, and country fields.
+* Verify that the new account is correctly displayed after creation.
+ View Accounts:
+* Ensure that all accounts are displayed properly in the frontend table.
+ Update Account:
+* Test that the “Edit Account” modal correctly updates account details.
+ Delete Account:
+* Verify that deleting an account removes it from the UI and that the user receives a success notification.
+ Validation Tests:
+* Ensure that required fields in forms (e.g., name, currency, country) are validated before submission.
+* Test frontend error messages when invalid or missing data is provided.
+
+Integration Tests:
+
+Verify that the frontend and backend interact correctly:
+* Frontend Simulation: Postman simulates how the frontend would interact with the backend by sending requests (like GET, POST, PUT, and DELETE) to your Flask API endpoints.
+* Backend and Database Interaction: With Postman, you can verify if the backend is correctly processing these requests, interacting with the database (e.g., creating or retrieving accounts), and returning the expected responses.
+
+
+User Acceptance Testing (UAT):
+
+Conduct UAT in the UAT environment (set up similarly to production).
+verify the following features:
+* Account creation includes the new country field.
+* All CRUD operations work as expected.
+* Error handling and security meet the business requirements.
+
+Current coverage insights:
+
+<img width="507" alt="Screenshot 2024-10-09 at 16 24 46" src="https://github.com/user-attachments/assets/ab6c88c6-c4c2-4d34-9de1-e35c9c610cd6">
+
