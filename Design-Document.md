@@ -2,7 +2,7 @@
 ## Introduction
 
 ### Product Description
-The IE Bank Corp’s bank account management system is undergoing an upgrade to introduce new features that enhance user experience and improve data management. This includes adding the capability for users to input and manage a new “country” field for each bank account and providing a more user-friendly homepage accessible via the root URL. These changes aim to streamline the user interface and offer additional functionality, addressing both business and user needs.
+The IE Bank Corp’s bank account management system is undergoing an upgrade to introduce new features that enhance user experience and improve data management. 
 
 ### Why the Software is Being Developed
 The primary goal of this upgrade is to improve the bank’s account management system by introducing the “country” field as part of the account creation and management process. This will allow for better categorization and reporting, enhancing data accuracy and organization. Additionally, the new homepage will serve as a central entry point for users, improving navigation and accessibility within the application.
