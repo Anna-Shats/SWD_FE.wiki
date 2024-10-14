@@ -462,3 +462,27 @@ Current coverage insights:
 
 <img width="507" alt="Screenshot 2024-10-09 at 16 24 46" src="https://github.com/user-attachments/assets/ab6c88c6-c4c2-4d34-9de1-e35c9c610cd6">
 
+## Branch Management 
+### **GitHub Branch Protection Rules**
+
+1. **Require Pull Request Before Merging**
+* Purpose: Prevent direct commits to protected branches. 
+* Reason: Ensures all changes go through review process.
+
+2. **Require Approvals (2 reviewers)**
+* Purpose: Two approvals before merging.
+* Reason: Adds more reliability to reduce the risk of errors.
+
+3. **Require Status Checks to Pass**
+* Status Check: Deploy-UAT
+* Purpose: Ensure all tests and pipelines pass before merging.
+* Reason: Prevent merging code for Production that hasn’t passed UAT deployment.
+
+4. **Require Signed Commits**
+* Purpose: Authenticity.
+* Reason: Ensure all commits come from trusted contributors.
+
+5. **Require Deployments to Succeed**
+* Environments: UAT
+* Purpose: Merging unless the UAT deployment succeeds.
+* Reason: Ensure code work in UAT environment before Production.
