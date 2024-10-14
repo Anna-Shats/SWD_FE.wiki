@@ -34,49 +34,82 @@ This upgrade's main objective is to enhance the bank's account management system
 
 
 1.	Standards (Hardware/Software) Imposed on the Solution:
-The solution must adhere to industry standards such as RESTful API design, use of HTTPS for secure communication, and must comply with internal IE Bank standards for software architecture and database management. The web application must be compatible with the following:
-OS: Linux-based servers running Ubuntu 22.04 LTS.
-DB: PostgreSQL Flexible Server on Azure, configured with 1 vCore, 2 GiB memory, and 640 max IOPS.
-Azure: Azure App Service Plan - B1.
+
+The solution must adhere to industry standards such as RESTful API design, use of HTTPS for secure communication. The web application must be compatible with the following:
+* OS: Linux-based servers running Ubuntu 22.04 LTS.
+* DB: PostgreSQL Flexible Server on Azure, configured with 1 vCore, 2 GiB memory, and 640 max IOPS.
+* Azure: Azure App Service Plan - B1.
 
 2.	Schedule:
 
 The project timeline is strictly defined:
 
-Analysis & Setup: September 1-5, 2024 - Finalize requirements, set up environments (local, cloud), and repositories. Configure CI/CD pipelines.
+* Analysis & Setup: September 1-5, 2024 - Finalize requirements, set up environments (local, cloud), and repositories. Configure CI/CD pipelines.
 
-Initial Development: September 6-12, 2024 - Develop core backend (API for CRUD operations) and frontend (account management interface). Begin unit testing.
+* Initial Development: September 6-12, 2024 - Develop core backend (API for CRUD operations) and frontend (account management interface). Begin unit testing.
 
-Integration & Feature Completion: September 13-19, 2024 - Complete backend and frontend features. Perform integration tests to ensure seamless interaction between components.
+* Integration & Feature Completion: September 13-19, 2024 - Complete backend and frontend features. Perform integration tests to ensure seamless interaction between components.
 
-UAT Deployment & Testing: September 20-26, 2024 - Deploy to UAT environment on Azure. Conduct functional tests and gather stakeholder feedback.
+* UAT Deployment & Testing: September 20-26, 2024 - Deploy to UAT environment on Azure. Conduct functional tests and gather stakeholder feedback.
 
-Bug Fixes & Final Testing: September 27-30, 2024 - Address bugs, perform final testing, and optimize system performance.
+* Bug Fixes & Final Testing: September 27-30, 2024 - Address bugs, perform final testing, and optimize system performance.
 
-Production Deployment: October 1-7, 2024 - Finalise deployment to production environment, ensuring the system is stable and ready for use.
+* Production Deployment: October 1-7, 2024 - Finalise deployment to production environment, ensuring the system is stable and ready for use.
 
 
 3.	Budget:
-The approximate budget for this project will be:
-* 
 
+The approximate budget for this project will consist of Azure Services and employee salaries. In my case, the employees will be interns from IE university with a monthly pay of $400. These will include full-stack developer, DevOps engineer and QA engineer.
+Combing the two components together, my total estimated cost would be 1200 + 134.32 - roughly $1400 allocated for budget.
+
+
+| **Service**                          | **Details**                                                                 | **Estimated Cost/Month** |
+|--------------------------------------|-----------------------------------------------------------------------------|--------------------------|
+| **1. App Service Plan**              | Azure App Service (Linux)                                                   |                          |
+|                                      | B1 (Basic) App Service Plan (suitable for development and UAT)              |                          |
+|                                      | $54.75/month per instance for B1 (1 vCPU, 1.75 GB RAM, 10Gb)                |                          |
+|                                      | Quantity: 2 (UAT, Development)                                              | $109.50                  |
+|--------------------------------------|-----------------------------------------------------------------------------|--------------------------|
+| **2. Azure Database for PostgreSQL** | Flexible Server – PostgreSQL, Burstable B1ms (1 vCPU, 2 GB RAM)              |                          |
+|                                      | Approx. $12.41/month per instance                                           |                          |
+|                                      | Quantity: 2 (UAT, Development)                                              | $24.82                   |
+|--------------------------------------|-----------------------------------------------------------------------------|--------------------------|
+| **Total Estimated Monthly Cost**     |                                                                             | $134.32                  |
 
 4.	Preferred Software Programming Language(s):
-The backend is required to be developed using Node.js, with Express.js as the web framework, and the frontend may use either React or Vue.js based on existing development standards. Deviation from these technologies is not allowed to maintain consistency with the existing codebase.
+
+* Backend: Python.
+* Frontend: JavaScript.
+* Infrastructure: Bicep, Yaml.
+* Database: SQL, SQLite.
+
+
 5.	Required Development Tools:
-The project must use tools that align with IE Bank’s current development workflow, including: 
+
 * Version control via GitHub with the GitHub flow model.
 * Continuous Integration/Continuous Deployment (CI/CD) pipelines via Azure DevOps.
-* Monitoring tools like Azure Application Insights.
-These constraints ensure that the development integrates smoothly with the organisation’s current processes and toolchains.
-6.	Handling of Security Requirements:
-The system must comply with all security requirements, including handling sensitive user information (such as account data) in compliance with GDPR and other relevant regulations. All data must be encrypted both in transit (via HTTPS) and at rest. Additionally, user authentication and authorization must be strictly enforced through industry-standard protocols, such as OAuth.
+* Azure: Azure App Service, Azure PostgreSQL Flexible Server, Azure Application Insights.
+* Development: VSCode with several extensions. (+ python 3.11.5)
+* PostgreSQL - UAT and development and SQLite - local.
+
+
+6.	Handling of Security Requirements (to be implemented):
+
+* Authentication: Authentication methods such as multi-factor authentication (MFA) and OAuth 2.0 for verifying user identities.
+* Encryption: Use protocols like TLS/SSL to encrypt data transmitted between the client and server.
+* Input Validation: Validate user inputs to prevent attacks like SQL injection.
+
 7.	Potential Risks:
-* Time Overruns: Delays in development or testing may risk missing the UAT or production deadlines.
-* Integration Failures: Issues integrating the new “country” field into the existing data model could lead to inconsistencies or database errors.
-* User Resistance: Stakeholders or end-users may reject the new features during UAT, requiring revisions and impacting the timeline.
+
+* Delays: There could be numerous reasons for delays such as testing failure, database connection, deployment.
+* Integration Failures: Issues integrating the new “country” field into the existing data model could lead to inconsistencies.
+* Poor function implementation: Stakeholders or end-users may reject the new features during UAT.
+* Low skill level from team: It is important to have highly skilled interns to deliver efficient code within timeline.
+* Data Loss: Development code could be lost during process if not backed up properly.
+
 8.	Policy and Regulation:
-The system must comply with internal policies, including data protection and user privacy laws. Additionally, the introduction of the “country” field means ensuring that any geolocation data complies with region-specific regulations, especially for international customers. Policies may also limit what data can be stored or how it must be handled.
+* Proper configuration of branch protection in Github, accurate code overview before pulling to main.
+* Correct Resource Groups use in Azure, keeping credentials and secrets information private.
 
 ## General System Description
 
@@ -84,61 +117,77 @@ The system must comply with internal policies, including data protection and use
 
 Frontend 
 
-* Function: The frontend serves as the interface between the user and the system. Users interact with the system through a web-based interface where they can perform actions like creating, updating, and deleting bank accounts.
+* Function: The frontend serves as the interface between the user and the system, where users can perform actions like creating, updating, and deleting bank accounts.
 * Interface: The frontend communicates with the backend API using HTTP requests (GET, POST, PUT, DELETE).
 * Technology: Built using a JavaScript framework with Vue.js.
 
 Backend 
 
-* Function: It processes requests from the frontend, communicates with the database, returns responses and handles operations like creating, retrieving, updating, and deleting accounts.
+* Function: Processes requests from the frontend, communicates with the database, returns responses and handles operations like creating, retrieving, updating, and deleting accounts.
 * Interface: The backend exposes RESTful API endpoints for the frontend to interact with, and it communicates with the database using SQLAlchemy.
-* Technology: The backend is built using Flask (Python), and communicates with the database using SQLAlchemy.
+* Technology: The backend is built using Flask (Python), and communicates with the database using SQLAlchemy(local), PostgreSQL(UAT, DEV).
 
-Database (PostgreSQL)
+Database
 
 * Function: The database stores all the data of the system, including account details (name, balance, currency, status, country). It is responsible for managing and retrieving this data.
-* Interface: The backend communicates with the database using SQL queries (SQLAlchemy), executing operations like inserting, updating, and deleting records.
-* Technology: PostgreSQL, a relational database management system.
+* Interface: The backend communicates with the database using SQL queries.
+* Technology: PostgreSQL, SQLAlchemy a relational database management system.
 
 ### Infrastructure Architecture Design
 
-The infrastructure for this project will be hosted on Microsoft Azure. The architecture can vary across different environments (development, UAT, production), but the general setup remains the same.
+The infrastructure for this project will be hosted on Microsoft Azure.
 
 Infrastructure Components:
 
-	1.	Azure App Service (Frontend):
-	•	Hosts the frontend of the application (likely a Vue.js-based single-page application). This is where users will access the system via their browsers.
-	•	Scalable and can be configured to auto-scale based on traffic.
-	2.	Azure App Service (Backend):
-	•	Hosts the Flask-based backend API. This handles all the incoming API requests from the frontend and performs CRUD operations on the database.
-	•	Integrated with Azure Application Insights for monitoring performance and debugging errors.
-	3.	Azure Database for PostgreSQL:
-	•	Serves as the database backend for the application. This stores all user accounts and related data. The database can scale vertically for higher performance and can be geo-redundant for higher availability.
-	4.	Azure Application Insights:
-	•	Used for monitoring the backend services (API). Provides telemetry, logging, and performance metrics to track how the application is performing.
+1. GitHub Repositories:
+
+* SWD_FE: contains the source code for the frontend of the application.
+* SWD_BE: contains the backend code, including API logic and connection to databases.
+* SWD_INF: manages the infrastructure-as-code , responsible for defining and provisioning the Azure resources using Bicep.
+* Each repository has a secret key (AZURE_CREDENTIALS) that stores the Azure Service Principal (SP) credentials.
+
+2. Azure Service Plan:
+
+* (ashats-asp-dev / ashats-asp-uat)
+*  For both UAT and development environments, the service plan will allocate the necessary CPU and memory resources.
+
+3. App Service
+
+* Frontend (ashats-fe-dev / ashats-fe-uat): Hosting a web application, App Service pulls code from the SWD_FE repository during deployments.
+* Backend (ashats-be-dev / ashats-be-uat): Hosts the backend services that interact with the PostgreSQL databases. The backend service is configured with environment variables  for its connection to the database and is deployed from the SWD_BE repository.
+
+4. PostgreSQL Flexible Server 
+
+* ashats-dbsrv-dev / ashats-dbsrv-uat databases store the application data for the development and UAT environments, respectively.
+
+5. Azure Subscription 
+
+* Development (BCSAI2024-DEVOPS-STUDENTS-A-DEV) and another for UAT (BCSAI2024-DEVOPS-STUDENTS-A-UAT).
+* Crucial for testing in UAT before deploying changes to production 
+
 
 Infrastructure Architecture Diagram:
 
-<img width="787" alt="Screenshot 2024-10-14 at 09 20 30" src="https://github.com/user-attachments/assets/be8a520f-1428-47fb-9a26-6ad8e94f69e9">
+<img width="853" alt="Screenshot 2024-10-14 at 19 04 16" src="https://github.com/user-attachments/assets/05c1d524-4671-4154-b1d2-f00ce7809ceb">
 
 
 ### Environments Design
 
 1. Local Development Environment
 
-Purpose: Used for developing and testing features locally (specifically new country attribute) before deploying to the cloud. Running the frontend (Vue.js) and backend (Flask) locally.
+Purpose: Used for developing and testing features locally, especially new country attribute before deploying to the cloud. 
 Components:
-* Local PostgreSQL database. (local.db)
-* Flask running locally in development mode (FLASK_DEBUG=1, "ENV": "local",).
+* Local database. (local.db, SQLAlchemy)
+* Flask running locally in development mode ("ENV": "local",).
 * Vue.js development server.
 * Local environment configuration. (NODE_ENV= local)
 
-2. Cloud Development Environment 
+2. Development Environment 
 
 Purpose: A shared environment for development and testing in the cloud.
 Components:
 * Azure App Service (Frontend & Backend).
-* Azure Database for PostgreSQL.
+* Azure Database for PostgreSQL. (Just for development).
 * Application Insights for monitoring and debugging.
 
 3. User Acceptance Test Environment
@@ -146,9 +195,9 @@ Components:
 Purpose: Similar to production environment, but isolated for testing purposes, verifying that the system works as expected before releasing to production.
 Components:
 * Azure App Service (Frontend & Backend).
-* Azure Database for PostgreSQL (Separate from prod).
+* Azure Database for PostgreSQL (Just for UAT).
 * Application Insights for monitoring and testing.
-* Configured with stricter policies (e.g., no debug mode) ?????
+* Configured with stricter policies (e.g., no debug mode) 
 
 
 ### Release Strategy
@@ -157,22 +206,24 @@ The release strategy includes promoting code and infrastructure across environme
 
 Deployment Process:
 
-	1.	Local Development:
-	•	Developers work on features and test locally.
-	•	Once ready, code is pushed to a version control system (e.g., GitHub).
-	2.	CI/CD Pipeline:
-	•	Use Azure DevOps or GitHub Actions to automatically deploy code changes to the development environment after successful unit and integration tests.
-	3.	User Acceptance Testing (UAT):
-	•	Once the development environment is stable, changes are promoted to the UAT environment.
-	•	UAT testers validate that all features work as expected.
-	4.	Production Release:
-	•	Once UAT is approved, the final code is promoted to the production environment.
-	•	Infrastructure as code (using Bicep) ensures consistent and automated provisioning of resources across environments.
+1. Local Development:
+* Developers work on features locally.
+* Test locally.
+* Once ready, code is pushed to GitHub.
 
-Infrastructure Deployment:
+2. Development Stage:
+* Developers commit code to repositories.
+* A merge to the development branch triggers the GitHub Actions workflow, automatically deploying to dev environment.
+* Testing is primarily focused on functionality.
 
-	•	Bicep Files: Used to define and deploy the infrastructure (App Service, PostgreSQL) for each environment.
-	•	Environment-Specific Parameters: Configuration such as database credentials, API environment (ENV=prod or ENV=dev), and other environment-specific variables are provided through parameter files (dev.parameters.json, uat.parameters.json, prod.parameters.json).
+3. UAT Stage:
+* Once the code is stable, a pull request is made to the main branches of repositories.
+* After Pull request or manually triggered via GitHub Actions (workflow_dispatch), the UAT environment is updated for UAT.
+* UAT testing focuses on validation by users and final check before production.
+
+Infrastructure:
+* Bicep Files: Used to define and deploy the infrastructure (App Service, PostgreSQL) for each environment.
+* Environment-Specific Parameters: Configuration such as API environment, environment-specific variables are provided through parameter files (dev.parameters.json, uat.parameters.json).
 
 
 ## Functional requirements
@@ -207,64 +258,64 @@ Infrastructure Deployment:
  
 #### 1. **Security**
 
-| Security Requirement ID | Description                                                                 | Engineering Control Applied              | Environment |
-|-------------------------|-----------------------------------------------------------------------------|------------------------------------------|-------------|
-| **SEC-01**               | All sensitive data (e.g., passwords, database credentials) must be encrypted in transit and at rest. | TLS 1.2/1.3 encryption for in-transit data; data encryption at rest via Azure-managed keys. | Development, UAT, Production |
-| **SEC-02**               | The application should implement role-based access control (RBAC) to manage different user privileges. | Use Azure Active Directory (AAD) for authentication and RBAC. | Development, UAT, Production |
-| **SEC-03**               | Logs should be stored securely and include access logs for tracking failed/successful login attempts. | Use Azure Monitor and Application Insights for logging and monitoring. | Development, UAT, Production |
-| **SEC-04**               | Database connections should be secured, and only the backend server should have access to the database. | Restrict database access using IP whitelisting or Azure Private Link. | UAT, Production |
-| **SEC-05**               | Sensitive environment variables should not be hardcoded and should be managed securely. | Use Azure Key Vault for secret management (API keys, database passwords). | Development, UAT, Production |
+| Security Requirement ID | Description                                                                                  | Status        | Environment            |
+|-------------------------|----------------------------------------------------------------------------------------------|---------------|------------------------|
+| **SEC-01**             | Ensure that all communication between the frontend and backend is using TLS (HTTPS).| Implemented   | Development, UAT |
+| **SEC-02**             | Ensure that database credentials and secrets are stored securely using Github secrets.        | Implemented   | Development, UAT|
+| **SEC-03**               | Logs should be stored securely and include access logs for tracking failed/successful login attempts. | In Progress   | Development, UAT, Production |
+| **SEC-04**               | Database connections should be secured, and only the backend server should have access to the database. | Implemented   | UAT |
+| **SEC-05**               | Sensitive environment variables should not be hardcoded and should be managed securely.       | Implemented   | Development, UAT |
 
 #### 2. **Availability and Reliability**
 
-| Requirement ID | Description                                                                                               | Control Applied                            | Environment |
-|----------------|-----------------------------------------------------------------------------------------------------------|--------------------------------------------|-------------|
-| **AR-01**      | The system must maintain 99.9% availability during business hours (9 am - 6 pm).                            | Use Azure App Service with SLA of 99.95%. | Production |
-| **AR-02**      | The system should support automatic failover to a backup server in case of a failure in the primary system.  | Enable Azure App Service high-availability and Azure Database for PostgreSQL replication. | Production |
-| **AR-03**      | Schedule maintenance windows for updates outside business hours (e.g., midnight to 6 am).                   | Define maintenance windows in Azure settings. | Production |
-| **AR-04**      | Ensure the database has an SLA of 99.95% uptime with geo-replication.                                       | Use Azure Database for PostgreSQL with geo-redundancy enabled. | UAT, Production |
-| **AR-05**      | The system should handle at least 500 concurrent users with minimal downtime.                               | Use Azure App Service scaling and load balancing. | UAT, Production |
+| Requirement ID | Description                                                                                               | Status        | Environment            |
+|----------------|-----------------------------------------------------------------------------------------------------------|---------------|------------------------|
+| **AR-01**      | The system must maintain 99.9% availability during working hours                                           | In Progress   | Production             |
+| **AR-02**      | The system should support automatic backup server in case of a failure                                     | In Progress   | Production             |
+| **AR-03**      | Schedule maintenance windows for updates outside business hours                                            | Planned       | Production             |
+| **AR-04**      | Ensure the backend services (Flask API) auto-restart on failure                                      | Implemented   | Development, UAT       |
+| **AR-05**      | The system should handle at least 1000 users  |  In progress | Production
 
 #### 3. **Recoverability**
 
-| Requirement ID | Description                                                                                           | Control Applied                                   | Environment |
-|----------------|-------------------------------------------------------------------------------------------------------|---------------------------------------------------|-------------|
-| **RC-01**      | The system should support automatic database backups with at least 7-day retention.                     | Use Azure PostgreSQL automatic backups with 7-day retention. | UAT, Production |
-| **RC-02**      | The system should be able to restore the latest database backup within 15 minutes of a disaster.        | Enable point-in-time restore for Azure Database for PostgreSQL. | UAT, Production |
-| **RC-03**      | Application recovery should occur within 10 minutes of failure.                                         | Use Azure App Service with automatic restart and failover configuration. | UAT, Production |
-| **RC-04**      | Ensure the system can be fully recovered after a disaster with minimal data loss.                       | Regularly test disaster recovery processes.       | UAT, Production |
-| **RC-05**      | All logs should be retained for at least 30 days to facilitate recovery efforts in case of failure.     | Use Azure Monitor and Log Analytics for logging.  | UAT, Production |
+| Requirement ID | Description                                                                                           | Status          | Environment |
+|----------------|-------------------------------------------------------------------------------------------------------|-----------------|-------------|
+| **RC-01**      | The system should support automatic database backups                    | In Progress     | Development, UAT, Production |
+| **RC-02**      | The system should be able to restore the latest database backup within 15 minutes of a disaster.        | In Progress     | UAT, Production |
+| **RC-03**      | Application recovery should occur within 10 minutes of failure.                                        | In progress    | Development, UAT, Production |
+| **RC-04**      | Database backup integrity must be verified automatically        | In Progress   | UAT, Production |
+| **RC-05**      | The system should go back to the last stable state within 30 minutes in case of critical failures. | Planned         | UAT, Production |
 
 #### 4. **Business Continuity**
 
-| Requirement ID | Description                                                                                                 | Control Applied                                | Environment |
-|----------------|-------------------------------------------------------------------------------------------------------------|------------------------------------------------|-------------|
-| **BC-01**      | The system must support business continuity by switching to a failover environment within 10 minutes.        | Use Azure Availability Zones and backup servers. | Production |
-| **BC-02**      | Regular business continuity drills should be conducted to ensure failover processes work correctly.           | Conduct quarterly disaster recovery drills.    | UAT, Production |
-| **BC-03**      | The system must ensure zero data loss for critical transactions in case of system failure.                    | Implement database transaction logs and replication. | UAT, Production |
-| **BC-04**      | The application should support seamless switching between environments in case of emergencies.                | Utilize Azure Traffic Manager for routing between environments. | UAT, Production |
-| **BC-05**      | Ensure critical business processes continue without disruption for up to 72 hours during a disaster.          | Design for failover and redundancy at every level. | Production |
+| Requirement ID | Description                                                                                                 | Status          | Environment        |
+|----------------|-------------------------------------------------------------------------------------------------------------|-----------------|--------------------|
+| **BC-01**      | The system must support business continuity by switching to a failover environment.        | Planned    | Production          |
+| **BC-02**      | The system must ensure zero data loss for critical transactions in case of system failure.                    | Planned         | UAT, Production     |
+| **BC-03**      | Ensure critical business processes continue without disruption during a disaster.          | Planned   | Production          |
+| **BC-04**      | Test with real-time failover scenarios to ensure the system performs as expected.         | Planned         | UAT, Production     |
+| **BC-05**      | Maintain communication with users during a disaster to keep them informed about service status.               | Planned         | UAT, Production     |
 
 #### 5. **Cost Management**
 
-| Requirement ID | Description                                                                                      | Control Applied                                       | Environment |
-|----------------|--------------------------------------------------------------------------------------------------|-------------------------------------------------------|-------------|
-| **CM-01**      | Optimize database size to avoid over-provisioning.                                                | Use Azure PostgreSQL with right-sizing based on traffic | UAT, Production |
-| **CM-02**      | Use auto-scaling to ensure the system only consumes resources when needed.                         | Enable Azure App Service auto-scaling policies.        | UAT, Production |
-| **CM-03**      | Track and review cloud expenses monthly to ensure costs are under control.                         | Use Azure Cost Management and Azure Advisor.           | All Environments |
-| **CM-04**      | Implement budgets and alerts for monthly cloud expenses.                                           | Use Azure budgets and cost alerts to monitor usage.    | UAT, Production |
-| **CM-05**      | Use free-tier resources where applicable for the development environment to reduce costs.          | Leverage Azure free-tier for development environments. | Development |
+| Requirement ID | Description                                                                                      | Status          | Environment        |
+|----------------|--------------------------------------------------------------------------------------------------|-----------------|--------------------|
+| **CM-01**      | Optimise database size                                               | Implemented     | UAT    |
+| **CM-02**      | Limit the number of environments running concurrently                          | Implemented   | UAT, Development     |
+| **CM-03**      | Track and review cloud expenses monthly to ensure costs are under control.                         | Implemented     | UAT, Development    |
+| **CM-04**      | Implement budgets and alerts for monthly cloud expenses.                                           | In Progress        | UAT, Production     |
+| **CM-05**      | Use free-tier resources where applicable.          | Implemented     | Development        |
+
 
 #### 6. **System Maintenance and Support**
 
-| Requirement ID | Description                                                                                       | Control Applied                                          | Environment |
-|----------------|---------------------------------------------------------------------------------------------------|----------------------------------------------------------|-------------|
-| **MS-01**      | Application logs must be continuously monitored for errors and anomalies.                          | Use Azure Monitor and Application Insights for logging and monitoring. | UAT, Production |
-| **MS-02**      | The system must have alerts configured for downtime or critical failures.                          | Set up Azure Alerts for downtime, database failures, etc. | UAT, Production |
-| **MS-03**      | The system must be patched for security vulnerabilities within 24 hours of a patch being released. | Enable automatic updates in Azure App Service.            | UAT, Production |
-| **MS-04**      | Application performance should be regularly analyzed, with adjustments made as necessary.          | Use Azure Application Insights for performance monitoring and recommendations. | UAT, Production |
-| **MS-05**      | Maintenance windows should be scheduled outside business hours to minimize impact on users.        | Define maintenance windows for non-peak times.            | Production |
-
+| Requirement ID | Description                                                                                       | Status           | Environment        |
+|----------------|---------------------------------------------------------------------------------------------------|------------------|--------------------|
+| **MS-01**      | Application logs must be continuously monitored for errors and anomalies.                          | Implemented      | UAT    |
+| **MS-02**      | The system must have alerts configured for downtime or critical failures.                          | In Progress      | UAT, Production     |
+| **MS-03**      | Users can report issues directly through a support page linked to the system. | Planned          | UAT, Production     |
+| **MS-04**      | Ensure all development environments are synced with production configurations for testing purposes. | In Progress      | Development, UAT    |
+| **MS-05**      | Regular backups should be scheduled to ensure minimal data loss in case of a system failure.       | Implemented      | UAT    |
 
 
 ## Software modelling
@@ -323,7 +374,7 @@ Relationships:
 ### Data flow diagram
 
 External Entities:
-User: The external entity (e.g., an admin or a customer) that interacts with the API to perform actions such as creating or managing accounts.
+User: interacts with the API to perform actions such as creating or managing accounts.
 
 Processes:
 Account Management:
@@ -363,22 +414,20 @@ The Testing Approach includes:
 
 3. Tests to be Performed
 
-Backend Tests (Flask API):
+Backend Tests:
 
 Unit Tests:
  Test Models:
 * Validate the creation of the Account model and ensure that attributes such as name, balance, currency, country, and status are correctly set.
 * Ensure that default values such as balance = 0.0 and status = Active are assigned appropriately.
  Test Routes:
-* POST /accounts: Verify that an account can be successfully created with valid data (including the new country field).
+* POST /accounts: Verify that an account can be successfully created.
 * GET /accounts: Validate that all accounts are correctly retrieved from the database.
-* PUT /accounts/<id>: Ensure that updates to the account name, currency, and other fields are successful.
+* PUT /accounts/<id>: Ensure that updates to the account name successful.
 * DELETE /accounts/<id>: Ensure accounts are correctly deleted and that trying to retrieve a deleted account returns a 404 error.
 
-Error Handling Tests:
-* To be implemented in the future : missing fields, invalid data types, invalid HTTP methods.
 
-Frontend Tests (Vue.js):
+Frontend Tests:
 
 Functional Tests:
  Create Account:
@@ -387,27 +436,27 @@ Functional Tests:
  View Accounts:
 * Ensure that all accounts are displayed properly in the frontend table.
  Update Account:
-* Test that the “Edit Account” modal correctly updates account details.
+* Test that the “Edit” correctly updates account details.
  Delete Account:
 * Verify that deleting an account removes it from the UI and that the user receives a success notification.
  Validation Tests:
-* Ensure that required fields in forms (e.g., name, currency, country) are validated before submission.
-* Test frontend error messages when invalid or missing data is provided.
+* Test frontend error messages when missing data is provided.
 
 Integration Tests:
 
 Verify that the frontend and backend interact correctly:
-* Frontend Simulation: Postman simulates how the frontend would interact with the backend by sending requests (like GET, POST, PUT, and DELETE) to your Flask API endpoints.
-* Backend and Database Interaction: With Postman, you can verify if the backend is correctly processing these requests, interacting with the database (e.g., creating or retrieving accounts), and returning the expected responses.
+* Frontend Simulation: Postman simulates how the frontend would interact with the backend by sending requests (like GET, POST, PUT, and DELETE).
+* Backend and Database Interaction: With Postman, interacting with the database (creating or retrieving accounts), and returning the expected responses.
 
 
 User Acceptance Testing (UAT):
 
-Conduct UAT in the UAT environment (set up similarly to production).
+Conduct UAT in the UAT environment.
 verify the following features:
 * Account creation includes the new country field.
-* All CRUD operations work as expected.
-* Error handling and security meet the business requirements.
+* HomePage at root URL, navigates to Accounts.
+* All operations with connections to database perform correctly.
+
 
 Current coverage insights:
 
