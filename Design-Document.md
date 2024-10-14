@@ -5,47 +5,62 @@
 The IE Bank Corp’s bank account management system is undergoing an upgrade to introduce new features that enhance user experience and improve data management. 
 
 ### Why the Software is Being Developed
-The primary goal of this upgrade is to improve the bank’s account management system by introducing the “country” field as part of the account creation and management process. This will allow for better categorization and reporting, enhancing data accuracy and organization. Additionally, the new homepage will serve as a central entry point for users, improving navigation and accessibility within the application.
+This upgrade's main objective is to enhance the bank's account management system by adding the "country" field to the account creation and administration procedure. This will improve data accuracy and organisation by enabling improved reporting and categorisation. The updated homepage will also act as a main point of entry for users, enhancing accessibility and navigation inside the program.
 
 ### Key Features and Capabilities
 
-* New “Country” Field: The system will now collect and store country information for every bank account. This feature will be integrated into both account creation and update workflows.
-* Homepage: A new homepage will be created for users, accessible via the root URL. This page will provide key navigation options, making it easier for users to access different features of the system.
+* New “Country” Field: The system will now collect and store country information for every bank account. 
+* Homepage: A new homepage will be created for users, accessible via the root URL. This page will navigate the user to accounts page.
 
 ### Objectives
 
-*  Enhanced Data Integrity: The addition of the country field will improve the system’s ability to manage accounts by geographical location, allowing for more accurate data segmentation and reporting.
-*  Improved User Interaction: The homepage will offer a user-friendly interface that simplifies navigation, reducing friction for users when accessing various features of the application.
-* User Acceptance Testing (UAT): To ensure the new features meet business needs and function as intended, the system will be deployed to a UAT environment. This will mimic the production environment, allowing for thorough testing and validation before final release.
+*  Enhanced Data Integrity: By adding the country field, the system will be better able to manage accounts by location, which will enable more precise data segmentation and reporting.
+*  Improved User Interaction: The homepage will offer a user-friendly interface that simplifies navigation. 
+* User Acceptance Testing (UAT): To ensure the new features meet business needs and function as intended, the system will be deployed to a UAT environment, mimicking the production environment. 
 
-
-This software upgrade is built as a web-based application, using a RESTful API architecture for the backend to ensure scalability, easy integration, and flexible management of account data. Given the nature of this system, a web application is ideal, as it provides accessibility across devices and platforms, making it easier for both end users and administrative personnel to interact with the system remotely.
-Certain sections, such as hardware requirements, may not be applicable in this case since the focus is entirely on software enhancements and improvements.
 
 ## Assumptions and Constrains
 
 ### Assumptions
 
-1.	Availability of Hardware/Software Platform: It is assumed that the necessary hardware infrastructure (servers, network equipment, etc.) and software platforms (web server, database management systems, and development tools) will be available and operational throughout the project. This includes support for both the User Acceptance Testing (UAT) and production environments.
-2.	Developments in Technology: It is assumed that there will be no significant technological disruptions or incompatibilities in the platforms being used (e.g., programming languages, frameworks like Node.js, or cloud services like Azure) during the project’s timeline. The upgrade assumes stable and continued support for current technologies.
-3.	Availability of Personnel: The success of the project assumes that key personnel, including developers, testers, business analysts, and system administrators, will be available as per the project schedule. This also assumes that these personnel have the required skills and experience to handle the design, implementation, testing, and deployment processes.
-4.	Availability of Specific Equipment: It is assumed that the development and testing teams will have access to any specific hardware required for testing, such as development machines and servers configured for UAT and production environments. Additionally, it’s assumed that adequate testing devices (e.g., for cross-browser compatibility) will be available for validation.
-5.	Data Migration/Integration: The project assumes that any necessary data migration (for adding the new “country” field) or integration with existing systems will be smooth and that no unforeseen issues will arise in the handling of historical data.
-6.	External Dependencies: Assumes that any third-party services or APIs (e.g., for geolocation services or validation for the “country” field) will remain operational and stable without significant changes that could impact the functionality.
-7.	User Participation in UAT: It is assumed that end users or business analysts will be available and actively involved during the UAT phase to thoroughly test the new functionality and provide timely feedback.
-8.	Regulatory Compliance: Assumes that there are no sudden changes in regulatory requirements that could affect the system’s compliance, especially in terms of collecting and storing country-specific data for user accounts.
+1.	Availability of Hardware/Software Platform: Throughout the project, it is anticipated that the required software platforms (Flask for the backend, Vue.js for the frontend, PostgreSQL for the database, and cloud platforms like Azure) and hardware infrastructure  will be functional for different environments. 
+2.	Developments in Technology: It is assumed that there will be no significant technological disruptions during the project’s timeline. Continued support for all libraries and services currently in use, including Flask and the PostgreSQL database, will be stable during the project’s lifecycle, as well as the versions of environments software for backend, frontend and database.
+3.	Availability of Personnel: Assumption behind personnel, is that developers, testers, business analysts, and system administrators, will be available in project participation. Furthermore, all team members have the necessary technical skills including knowledge of Flask , Vue.js, PostgreSQL and App Services on Azure.
+4.	Availability of Specific Equipment: It is assumed that teams have access to any specific hardware required. Additionally, all necessary tools for testing and different environment databases will always be accessible and properly configured..
+* Additional: The project assumes that any necessary data migration or other historical data previous to country field will be performed smoothly.
 
 
 ### Constraints
 
-Constraints are conditions outside the control of the project that limit the design alternatives. Describe any high level items that limit the developer's options for designing the software such as:
 
 1.	Standards (Hardware/Software) Imposed on the Solution:
-The solution must adhere to industry standards such as RESTful API design, use of HTTPS for secure communication, and must comply with internal IE Bank standards for software architecture and database management. Additionally, it is required that the system integrates seamlessly with existing infrastructure, including Azure cloud services.
+The solution must adhere to industry standards such as RESTful API design, use of HTTPS for secure communication, and must comply with internal IE Bank standards for software architecture and database management. The web application must be compatible with the following:
+OS: Linux-based servers running Ubuntu 22.04 LTS.
+DB: PostgreSQL Flexible Server on Azure, configured with 1 vCore, 2 GiB memory, and 640 max IOPS.
+Azure: Azure App Service Plan - B1.
+
 2.	Schedule:
-The project timeline is strictly defined, with a hard deadline for deployment. The key constraint is that all development, testing, and deployment to the UAT environment must be completed within a six-week window. This will impact the time available for testing and iterations.
+
+The project timeline is strictly defined:
+
+Analysis & Setup: September 1-5, 2024 - Finalize requirements, set up environments (local, cloud), and repositories. Configure CI/CD pipelines.
+
+Initial Development: September 6-12, 2024 - Develop core backend (API for CRUD operations) and frontend (account management interface). Begin unit testing.
+
+Integration & Feature Completion: September 13-19, 2024 - Complete backend and frontend features. Perform integration tests to ensure seamless interaction between components.
+
+UAT Deployment & Testing: September 20-26, 2024 - Deploy to UAT environment on Azure. Conduct functional tests and gather stakeholder feedback.
+
+Bug Fixes & Final Testing: September 27-30, 2024 - Address bugs, perform final testing, and optimize system performance.
+
+Production Deployment: October 1-7, 2024 - Finalise deployment to production environment, ensuring the system is stable and ready for use.
+
+
 3.	Budget:
-The project has a limited budget, restricting the ability to hire additional developers or allocate more resources. Any third-party tools or additional infrastructure requirements must be justified and kept within this budget.
+The approximate budget for this project will be:
+* 
+
+
 4.	Preferred Software Programming Language(s):
 The backend is required to be developed using Node.js, with Express.js as the web framework, and the frontend may use either React or Vue.js based on existing development standards. Deviation from these technologies is not allowed to maintain consistency with the existing codebase.
 5.	Required Development Tools:
