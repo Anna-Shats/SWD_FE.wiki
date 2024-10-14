@@ -104,7 +104,7 @@ Infrastructure Components:
 
 Infrastructure Architecture Diagram:
 
-<img width="673" alt="Screenshot 2024-10-10 at 18 02 41" src="https://github.com/user-attachments/assets/7bfd5299-49b2-42e1-9529-f7e9344bc07e">
+<img width="787" alt="Screenshot 2024-10-14 at 09 20 30" src="https://github.com/user-attachments/assets/be8a520f-1428-47fb-9a26-6ad8e94f69e9">
 
 
 ### Environments Design
@@ -162,29 +162,95 @@ Infrastructure Deployment:
 
 ## Functional requirements
 
-| Requirement ID | Description                                                   | Engineering Algorithms/Business Rules                                      | Source of Inputs                          | Range of Validity/Validation                 | Processing Requirements                                      | Outputs Required                  |
-|----------------|---------------------------------------------------------------|----------------------------------------------------------------------------|-------------------------------------------|------------------------------------------------|---------------------------------------------------------------|-----------------------------------|
-| FR-01          | Allow users to create a new bank account                       | Generates unique account number, sets balance to 0.0                        | Manual data entry (name, currency, country)| Name must be non-empty; currency must be a valid code (€ or $)| Validate required fields, ensure currency is valid, log action | New account details in JSON format|
-| FR-02          | Allow users to retrieve all existing accounts                  | None                                                                       | None (GET request)                        | None                                           | Fetch all accounts from database, handle errors                | List of accounts in JSON format   |
-| FR-03          | Retrieve a single account by ID                                | None                                                                       | Account ID (URL parameter)                | Account ID must exist, return 404 if not found| Fetch account by ID, log errors if not found                   | Account details in JSON format    |
-| FR-04          | Update existing account details                                | Updates specific fields (name)                                    | Manual data entry (name)         | Name  must be non-empty             | Validate inputs, ensure account exists, handle database errors | Updated account details in JSON   |
-| FR-05          | Delete an account by ID                                        | Deletes the account if it exists                                           | Account ID (URL parameter)                | Account ID must exist, return 404 if not found| Verify account existence, handle database errors               | Deletion confirmation message     |
-| FR-06          | Ensure unique account numbers                                  | Randomly generates 20-digit account number                                | Automatically generated                   | Must not duplicate existing account numbers   | Check for uniqueness in database, retry if collision occurs    | Unique account number             |
-| FR-07          | Display account balance                                        | None                                                                       | None (GET request)                        | Account ID must exist, balance must be non-negative | Fetch balance from database, handle errors if account not found| Account balance in JSON format    |
-| FR-08          | Provide error messages for missing fields                      | Checks for missing required fields                                         | Manual data entry (incomplete form)       | Fields must not be empty                      | Validate required fields, return 400 Bad Request on errors     | Error message in JSON format      |
-| FR-09          | Reject invalid currency codes                                  | Only allows valid currency codes (€, $)                                    | Manual data entry (currency)              | Currency must be either € or $                | Validate currency field, log invalid attempts                  | Error message in JSON format      |
-| FR-10          | Display list of accounts in the accounts page                  | Fetch all accounts and display in table format                             | GET request to API (/accounts)            | All accounts must be fetched from backend API                  | Display accounts in a table format with details                 |
-| FR-11          | Ensure account balance starts at 0.0                           | Automatically sets balance to 0.0 during account creation                  | Automatically generated (on account creation) | Balance must be zero initially                | Set balance to 0.0 during creation                              | Account balance initialized to 0.0|
-| FR-12          | Handle database errors gracefully                              | Logs errors, ensures proper rollback on failure                            | Database operations                       | None                                           | Catch and log database exceptions, return user-friendly messages| Error log and generic error message|
-| FR-13          | Return 404 for non-existent account deletions                  | Ensures account exists before deletion                                     | Account ID (URL parameter)                | Account must exist, return 404 if not found   | Check existence, handle errors, rollback on failure            | 404 error message                 |
-| FR-14          | Support account creation through POST API                      | Validates input, saves new account to database                             | JSON payload (name, currency, country)    | Name and country must be non-empty; currency must be valid     | Validate fields, log action, store in database                 | Created account details in JSON   |
-| FR-15          | Display homepage when users access the root URL                | Load homepage with welcome message                                         | URL Access ("/")                          | None                                           | Serve the homepage component from frontend                      | Display welcome message and navigation to accounts page        |
-| FR-16          | Return appropriate HTTP status codes                           | Sends appropriate status codes (200, 400, 404) based on success or failure | API requests (POST, GET, PUT, DELETE)     | Must return correct status codes based on operation outcome   | Validate operation success, return status codes accordingly    | HTTP status codes (200, 404, etc.)|
-| FR-17          | Display confirmation on account deletion                       | Sends confirmation message to frontend after account is deleted            | Account deletion                          | None                                           | Verify deletion success, log action                             | Confirmation message              |
-| FR-18          | Generate unique account number                                 | Uses random number generator                                               | Automatically generated (on account creation) | Account number must be unique                  | Ensure account number uniqueness in database                   | Unique account number             |
-| FR-19          | Ensure account balance is non-negative                         | Ensures balance cannot go below zero                                       | Manual data entry (balance)               | Balance must always be non-negative            | Validate balance input, throw error if invalid                  | Non-negative balance in JSON      |
-| FR-20          | Allow users to navigate to accounts page from homepage         | Provide a navigation button from homepage                                  | Button click on homepage                  | Button click must be valid and linked to accounts page         | Redirect to accounts page upon button click                     | Navigate to accounts page         |
+
+| Requirement ID | Description                                                   | Engineering Algorithms/Business Rules                                      | Source of Inputs                          | Range of Validity/Validation                 | Processing Requirements                                      | Outputs Required                  | Status             |
+|----------------|---------------------------------------------------------------|----------------------------------------------------------------------------|-------------------------------------------|------------------------------------------------|---------------------------------------------------------------|-----------------------------------|--------------------|
+| FR-01          | Allow users to create a new bank account                       | Generates unique account number, sets balance to 0.0                        | Manual data entry (name, currency, country)| Name must be non-empty; currency must be a valid code (€ or $)| Validate required fields, ensure currency is valid, log action | New account details in JSON format| Implemented        |
+| FR-02          | Allow users to retrieve all existing accounts                  | None                                                                       | None (GET request)                        | None                                           | Fetch all accounts from database, handle errors                | List of accounts in JSON format   | Implemented        |
+| FR-03          | Retrieve a single account by ID                                | None                                                                       | Account ID (URL parameter)                | Account ID must exist, return 404 if not found| Fetch account by ID, log errors if not found                   | Account details in JSON format    | Implemented        |
+| FR-04          | Update existing account details                                | Updates specific fields (name)                                    | Manual data entry (name)         | Name  must be non-empty             | Validate inputs, ensure account exists, handle database errors | Updated account details in JSON   | Implemented        |
+| FR-05          | Delete an account by ID                                        | Deletes the account if it exists                                           | Account ID (URL parameter)                | Account ID must exist, return 404 if not found| Verify account existence, handle database errors               | Deletion confirmation message     | Implemented        |
+| FR-06          | Ensure unique account numbers                                  | Randomly generates 20-digit account number                                | Automatically generated                   | Must not duplicate existing account numbers   | Check for uniqueness in database, retry if collision occurs    | Unique account number             | Implemented        |
+| FR-07          | Display account balance                                        | None                                                                       | None (GET request)                        | Account ID must exist, balance must be non-negative | Fetch balance from database, handle errors if account not found| Account balance in JSON format    | Implemented        |
+| FR-08          | Provide error messages for missing fields                      | Checks for missing required fields                                         | Manual data entry (incomplete form)       | Fields must not be empty                      | Validate required fields, return 400 Bad Request on errors     | Error message in JSON format      | Implemented  |
+| FR-09          | Store account creation timestamps automatically                | Captures the time of account creation in the database                       | Automatically set on account creation     | The timestamp must reflect the correct creation time | Save timestamps as UTC format in the `created_at` field      | Account creation time in JSON     | Implemented        |
+| FR-10          | Display list of accounts in the accounts page                  | Fetch all accounts and display in table format                             | GET request to API (/accounts)            | All accounts must be fetched from backend API                  | Display accounts in a table format with details                 | Display accounts in a table format      | Implemented
+| FR-11          | Ensure account balance starts at 0.0                           | Automatically sets balance to 0.0 during account creation                  | Automatically generated (on account creation) | Balance must be zero initially                | Set balance to 0.0 during creation                              | Account balance initialized to 0.0| Implemented        |
+| FR-12          | Format account details for consistent API responses            | Structures the account data (ID, name, account number, balance, etc.) for API responses | Account data from the database            | All fields must be correctly populated before sending the response | Ensure all account fields (ID, name, balance, currency, etc.) are formatted before response | JSON response with structured account data | Implemented        |
+| FR-13          | Return 404 for non-existent account deletions                  | Ensures account exists before deletion                                     | Account ID (URL parameter)                | Account must exist, return 404 if not found   | Check existence, handle errors, rollback on failure            | 404 error message                 | Implemented        |
+| FR-14          | Support account creation through POST API                      | Validates input, saves new account to database                             | JSON payload (name, currency, country)    | Name and country must be non-empty; currency must be valid     | Validate fields, log action, store in database                 | Created account details in JSON   | Implemented        |
+| FR-15          | Display homepage when users access the root URL                | Load homepage with welcome message                                         | URL Access ("/")                          | None                                           | Serve the homepage component from frontend                      | Display welcome message and navigation to accounts page        | Implemented        |
+| FR-16          | Return appropriate HTTP status codes                           | Sends appropriate status codes (200, 400, 404) based on success or failure | API requests (POST, GET, PUT, DELETE)     | Must return correct status codes based on operation outcome   | Validate operation success, return status codes accordingly    | HTTP status codes (200, 404, etc.)| Implemented        |
+| FR-17          | Display confirmation on account deletion                       | Sends confirmation message to frontend after account is deleted            | Account deletion                          | None                                           | Verify deletion success, log action                             | Confirmation message              | Implemented        |
+| FR-18          | Automatically set account status to "Active" when created      | Sets the account status to "Active" by default when a new account is created | Automatically set during account creation | Status must always be set to "Active" upon account creation   | Ensure the status is initialized to "Active" during creation | Status field set to "Active"      | Implemented        |
+| FR-19          | Log database connection info in `/skull` route                 | Returns the current database connection information                         | None (GET request to `/skull`)            | Database info must be valid and accessible       | Return connection details like host, port, username              | Display database connection info  | Implemented        |
+| FR-20          | Allow users to navigate to accounts page from homepage         | Provide a navigation button from homepage                                  | Button click on homepage                  | Button click must be valid and linked to accounts page         | Redirect to accounts page upon button click                     | Navigate to accounts page         | Implemented        |
+
+ 
 ## Non-functional requirements
+
+ 
+#### 1. **Security**
+
+| Security Requirement ID | Description                                                                 | Engineering Control Applied              | Environment |
+|-------------------------|-----------------------------------------------------------------------------|------------------------------------------|-------------|
+| **SEC-01**               | All sensitive data (e.g., passwords, database credentials) must be encrypted in transit and at rest. | TLS 1.2/1.3 encryption for in-transit data; data encryption at rest via Azure-managed keys. | Development, UAT, Production |
+| **SEC-02**               | The application should implement role-based access control (RBAC) to manage different user privileges. | Use Azure Active Directory (AAD) for authentication and RBAC. | Development, UAT, Production |
+| **SEC-03**               | Logs should be stored securely and include access logs for tracking failed/successful login attempts. | Use Azure Monitor and Application Insights for logging and monitoring. | Development, UAT, Production |
+| **SEC-04**               | Database connections should be secured, and only the backend server should have access to the database. | Restrict database access using IP whitelisting or Azure Private Link. | UAT, Production |
+| **SEC-05**               | Sensitive environment variables should not be hardcoded and should be managed securely. | Use Azure Key Vault for secret management (API keys, database passwords). | Development, UAT, Production |
+
+#### 2. **Availability and Reliability**
+
+| Requirement ID | Description                                                                                               | Control Applied                            | Environment |
+|----------------|-----------------------------------------------------------------------------------------------------------|--------------------------------------------|-------------|
+| **AR-01**      | The system must maintain 99.9% availability during business hours (9 am - 6 pm).                            | Use Azure App Service with SLA of 99.95%. | Production |
+| **AR-02**      | The system should support automatic failover to a backup server in case of a failure in the primary system.  | Enable Azure App Service high-availability and Azure Database for PostgreSQL replication. | Production |
+| **AR-03**      | Schedule maintenance windows for updates outside business hours (e.g., midnight to 6 am).                   | Define maintenance windows in Azure settings. | Production |
+| **AR-04**      | Ensure the database has an SLA of 99.95% uptime with geo-replication.                                       | Use Azure Database for PostgreSQL with geo-redundancy enabled. | UAT, Production |
+| **AR-05**      | The system should handle at least 500 concurrent users with minimal downtime.                               | Use Azure App Service scaling and load balancing. | UAT, Production |
+
+#### 3. **Recoverability**
+
+| Requirement ID | Description                                                                                           | Control Applied                                   | Environment |
+|----------------|-------------------------------------------------------------------------------------------------------|---------------------------------------------------|-------------|
+| **RC-01**      | The system should support automatic database backups with at least 7-day retention.                     | Use Azure PostgreSQL automatic backups with 7-day retention. | UAT, Production |
+| **RC-02**      | The system should be able to restore the latest database backup within 15 minutes of a disaster.        | Enable point-in-time restore for Azure Database for PostgreSQL. | UAT, Production |
+| **RC-03**      | Application recovery should occur within 10 minutes of failure.                                         | Use Azure App Service with automatic restart and failover configuration. | UAT, Production |
+| **RC-04**      | Ensure the system can be fully recovered after a disaster with minimal data loss.                       | Regularly test disaster recovery processes.       | UAT, Production |
+| **RC-05**      | All logs should be retained for at least 30 days to facilitate recovery efforts in case of failure.     | Use Azure Monitor and Log Analytics for logging.  | UAT, Production |
+
+#### 4. **Business Continuity**
+
+| Requirement ID | Description                                                                                                 | Control Applied                                | Environment |
+|----------------|-------------------------------------------------------------------------------------------------------------|------------------------------------------------|-------------|
+| **BC-01**      | The system must support business continuity by switching to a failover environment within 10 minutes.        | Use Azure Availability Zones and backup servers. | Production |
+| **BC-02**      | Regular business continuity drills should be conducted to ensure failover processes work correctly.           | Conduct quarterly disaster recovery drills.    | UAT, Production |
+| **BC-03**      | The system must ensure zero data loss for critical transactions in case of system failure.                    | Implement database transaction logs and replication. | UAT, Production |
+| **BC-04**      | The application should support seamless switching between environments in case of emergencies.                | Utilize Azure Traffic Manager for routing between environments. | UAT, Production |
+| **BC-05**      | Ensure critical business processes continue without disruption for up to 72 hours during a disaster.          | Design for failover and redundancy at every level. | Production |
+
+#### 5. **Cost Management**
+
+| Requirement ID | Description                                                                                      | Control Applied                                       | Environment |
+|----------------|--------------------------------------------------------------------------------------------------|-------------------------------------------------------|-------------|
+| **CM-01**      | Optimize database size to avoid over-provisioning.                                                | Use Azure PostgreSQL with right-sizing based on traffic | UAT, Production |
+| **CM-02**      | Use auto-scaling to ensure the system only consumes resources when needed.                         | Enable Azure App Service auto-scaling policies.        | UAT, Production |
+| **CM-03**      | Track and review cloud expenses monthly to ensure costs are under control.                         | Use Azure Cost Management and Azure Advisor.           | All Environments |
+| **CM-04**      | Implement budgets and alerts for monthly cloud expenses.                                           | Use Azure budgets and cost alerts to monitor usage.    | UAT, Production |
+| **CM-05**      | Use free-tier resources where applicable for the development environment to reduce costs.          | Leverage Azure free-tier for development environments. | Development |
+
+#### 6. **System Maintenance and Support**
+
+| Requirement ID | Description                                                                                       | Control Applied                                          | Environment |
+|----------------|---------------------------------------------------------------------------------------------------|----------------------------------------------------------|-------------|
+| **MS-01**      | Application logs must be continuously monitored for errors and anomalies.                          | Use Azure Monitor and Application Insights for logging and monitoring. | UAT, Production |
+| **MS-02**      | The system must have alerts configured for downtime or critical failures.                          | Set up Azure Alerts for downtime, database failures, etc. | UAT, Production |
+| **MS-03**      | The system must be patched for security vulnerabilities within 24 hours of a patch being released. | Enable automatic updates in Azure App Service.            | UAT, Production |
+| **MS-04**      | Application performance should be regularly analyzed, with adjustments made as necessary.          | Use Azure Application Insights for performance monitoring and recommendations. | UAT, Production |
+| **MS-05**      | Maintenance windows should be scheduled outside business hours to minimize impact on users.        | Define maintenance windows for non-peak times.            | Production |
+
+
 
 ## Software modelling
 
@@ -192,21 +258,38 @@ Infrastructure Deployment:
 
 Create Account:
 
-<img width="529" alt="Screenshot 2024-10-10 at 17 04 50" src="https://github.com/user-attachments/assets/352ef830-4c83-4c03-950f-388dd288cbc2">
+| **Use case**       | **Create Account**                                         |
+|--------------------|------------------------------------------------------------|
+| **Summary**        | A user can create a new bank account (name, currency, country) |
+| **Basic Flow**     | 1. The user accesses the "Create Account" form on the frontend.<br> 2. The system requests the name, currency, and country details.<br> 3. The user provides the required details.<br> 4. The frontend sends the information to the backend API (POST /accounts).<br> 5. The backend validates the data and creates the account in the database.<br> 6. The backend responds with the newly created account details.<br> 7. The frontend displays a confirmation message and updates the accounts list with the new account. |
+| **Alternative Flows** | In step 5, if the required fields (name) are missing, the backend returns a 400 Bad Request error. |
+| **Preconditions**  | The user must have access to the account creation. |
+| **Postconditions** | The account is created in the system, and the user can now view it in the accounts list. |
 <img width="584" alt="Screenshot 2024-10-10 at 17 46 20" src="https://github.com/user-attachments/assets/99cca4e4-e79c-4ac8-8494-4aa2fcf2e662">
 
 
 
 Delete Account:
 
-<img width="532" alt="Screenshot 2024-10-10 at 17 04 44" src="https://github.com/user-attachments/assets/728579f3-891a-497f-a59c-a50015e06572">
+| **Use case**       | **Delete Account**                                         |
+|--------------------|------------------------------------------------------------|
+| **Summary**        | A user can delete a bank account, removing it from the database. |
+| **Basic Flow**     | 1. The user selects an account to delete from the accounts list.<br> 2. The frontend sends a request to the backend API (DELETE /accounts/{id}).<br> 3. The backend verifies the account ID and deletes the account from the database.<br> 4. The backend responds with a success message.<br> 5. The frontend displays and removes the account from the list. |
+| **Alternative Flows** | None. |
+| **Preconditions**  | The user must have access to delete the account. |
+| **Postconditions** | The account is removed from the system. |
 
 <img width="568" alt="Screenshot 2024-10-10 at 17 53 48" src="https://github.com/user-attachments/assets/0965a9ed-f551-48fd-9008-c7ad46d284b8">
 
 Update Account:
 
-<img width="532" alt="Screenshot 2024-10-10 at 17 04 36" src="https://github.com/user-attachments/assets/141af685-75be-45fa-98d8-f4bcf1b9afb2">
-
+| **Use case**       | **Update Account**                                         |
+|--------------------|------------------------------------------------------------|
+| **Summary**        | A user can update an existing bank account by modifying the account’s name. |
+| **Basic Flow**     | 1. The user selects an existing account from the list.<br> 2. The system displays the current account name to edit.<br> 3. The user modifies the account's name and/or country.<br> 4. The frontend sends the updated information to the backend API (PUT /accounts/{id}).<br> 5. The backend validates the data and updates the account in the database.<br> 6. The backend responds with the updated account details.<br> 7. The frontend displays a confirmation message and updates the accounts list. |
+| **Alternative Flows** | In step 5, if the required fields (name) are missing, the backend returns a 400 Bad Request error. |
+| **Preconditions**  | The user must have access to modify the account. |
+| **Postconditions** | The account details are updated in the system. |
 
 <img width="550" alt="Screenshot 2024-10-10 at 17 50 27" src="https://github.com/user-attachments/assets/bac9d9d0-ac75-4f8a-9dd7-b910e907a0b8">
 
@@ -217,9 +300,9 @@ Update Account:
 Relationships:
 
 * User ↔ Account: A User can have many accounts (1-to-many relationship).
-* Account ↔ AuditLog: An Account can have many audit logs (1-to-many relationship, optional).
+* In this project, we do not account for the User entity, further development would need to be done, nut the diagram below describes the possible use of variables and keys.
+<img width="693" alt="Screenshot 2024-10-14 at 10 48 48" src="https://github.com/user-attachments/assets/374e1765-8e7c-4869-bcb6-2e11c0fa91d0">
 
-<img width="519" alt="Screenshot 2024-10-10 at 13 34 50" src="https://github.com/user-attachments/assets/f166265d-8628-4e6e-bdad-9224172c932b">
 
 
 ### Data flow diagram
